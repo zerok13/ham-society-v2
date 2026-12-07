@@ -44,6 +44,26 @@ export interface HistoryItem {
 // 공지사항 데이터
 export const notices: Notice[] = [
   {
+    id: 6,
+    title: "[공지] 제 12회 대한혈관외과학회 혈액투석길 심포지엄 일정 안내 (The 12th KSVS HAM)",
+    date: "2026.12.07",
+    content: `제 12회 대한혈관외과학회 혈액투석길 심포지엄 일정을 아래와 같이 안내드립니다.
+
+■ 행사명: 제 12회 대한혈관외과학회 혈액투석길 심포지엄
+           (The 12th KSVS Hemodialysis Access Meeting, HAM)
+■ 일  시: 2027년 3월 21일 (일)
+■ 장  소: 충북대학교병원 서관 9층 직지홀
+
+세부 프로그램 및 사전등록 일정은 확정되는 대로 홈페이지를 통해 별도 공지하겠습니다.
+
+※ 문의: 사무국 (zerok13@gmail.com / 010-2688-5625)
+
+많은 관심과 참여 부탁드립니다.`,
+    isNew: true,
+    category: "공지",
+    priority: "중요",
+  },
+  {
     id: 5,
     title: "[공지] 제 11회 대한혈관외과학회 혈액투석길 심포지엄 개최 안내 (The 11th KSVS HAM)",
     date: "2026.08.19",
@@ -165,7 +185,7 @@ export const notices: Notice[] = [
 ※ 참가 신청 및 문의: 사무국 (zerok13@gmail.com / 010-2688-5625)
 
 많은 관심과 참여 부탁드립니다.`,
-    isNew: true,
+    isNew: false,
     category: "공지",
     priority: "중요",
   },
