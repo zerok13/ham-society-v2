@@ -20,6 +20,7 @@ import {
 interface Registration {
   id: number;
   name: string;
+  resident_number: string;
   affiliation: string;
   license_number: string;
   role: string;
@@ -184,9 +185,9 @@ export default function RegistrationsAdmin() {
 
   // CSV 다운로드
   function downloadCsv() {
-    const header = ["ID", "성명", "소속", "면허번호", "역할", "연락처", "이메일", "구분", "상태", "계좌번호", "등록일시"];
+    const header = ["ID", "성명", "주민번호", "소속", "면허번호", "역할", "연락처", "이메일", "구분", "상태", "계좌번호", "등록일시"];
     const csvRows = filtered.map((r) => [
-      r.id, r.name, r.affiliation, r.license_number, r.role || "—",
+      r.id, r.name, r.resident_number || "—", r.affiliation, r.license_number, r.role || "—",
       r.phone, r.email,
       r.reg_type === "doctor" ? "의사" : "의료관련",
       r.status === "confirmed" ? "완료" : "대기",
@@ -412,6 +413,7 @@ export default function RegistrationsAdmin() {
                     </th>
                     <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">상태</th>
                     <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">성명</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">주민번호</th>
                     <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">소속</th>
                     <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">구분</th>
                     <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">역할</th>
@@ -452,6 +454,13 @@ export default function RegistrationsAdmin() {
                         )}
                       </td>
                       <td className="px-4 py-3 font-medium text-gray-900">{r.name}</td>
+                      <td className="px-4 py-3 text-gray-600 text-xs font-mono whitespace-nowrap">
+                        {r.resident_number
+                          ? r.resident_number.length >= 7
+                            ? `${r.resident_number.slice(0, 6)}-${r.resident_number[6]}******`
+                            : r.resident_number
+                          : "—"}
+                      </td>
                       <td className="px-4 py-3 text-gray-600 max-w-[140px] truncate">{r.affiliation}</td>
                       <td className="px-4 py-3">
                         <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
